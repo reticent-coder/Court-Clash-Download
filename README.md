@@ -27,7 +27,7 @@ Windows 版本如果同时包含 `.exe` 和 `.pck` 文件，请将它们放在�
 
 - 游戏编写：**William Yin**
 - 美术设计：**William Yin**
-- 音效提供：**Forrest Han**
+- 音效提供：**Linyou Han**
 
 游戏使用 Godot 引擎制作。
 
