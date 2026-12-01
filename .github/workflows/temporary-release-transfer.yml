@@ -49,7 +49,7 @@ jobs:
               with package.open("wb") as output:
                   for i,asset in enumerate(parts):
                       assert asset["name"]==prefix+str(i).zfill(3)+".part" and asset["state"]=="uploaded"
-                      subprocess.run(["gh","api","repos/"+repo+"/releases/assets/"+str(asset["id"]),"-H","Accept: application/octet-stream"],stdout=output,check=True)
+                      subprocess.run(["gh","api","repos/"+repo+"/releases/assets/"+str(asset["id"]),"--allow-escape-sequences","-H","Accept: application/octet-stream"],stdout=output,check=True)
               assert package.stat().st_size==size and hashlib.sha256(package.read_bytes()).hexdigest()==digest
               for asset in assets:
                   if asset["name"]==name:
