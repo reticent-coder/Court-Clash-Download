@@ -13,11 +13,14 @@
 
 ## 下载游戏
 
-1. 打开本仓库的 **Releases** 页面。
-2. 选择最新版本，下载对应系统的游戏文件。
-3. 解压后运行游戏。
+[打开最新版下载页面](https://github.com/reticent-coder/Court-Clash-Download/releases/latest)
 
-Windows 版本如果同时包含 `.exe` 和 `.pck` 文件，请将它们放在同一个文件夹中。
+- [Windows x86_64](https://github.com/reticent-coder/Court-Clash-Download/releases/latest/download/Court-Clash-Windows-x86_64.exe)：下载后直接运行，无需单独的 PCK 文件。
+- [macOS（Intel / Apple Silicon）](https://github.com/reticent-coder/Court-Clash-Download/releases/latest/download/Court-Clash-macOS-Universal.zip)：解压后运行应用。
+
+已安装 Demo 2 的玩家也可以点击游戏主菜单左下角的版本按钮检查更新。更新会保留已有 Demo 2 进度，并在首次保存新版进度前备份旧存档。
+
+`SHA256SUMS.txt` 用于核对下载文件的完整性，无需运行。
 
 ## 局域网对战
 
