@@ -1,0 +1,50 @@
+name: Assemble encrypted release 2.1.2
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: reticent-coder/Court-Clash-Download
+      RELEASE_ID: ${{ inputs.release_id }}
+    steps:
+      - name: Verify and assemble encrypted packages
+        shell: python
+        run: |
+          import os,json,subprocess,hashlib,pathlib
+          repo=os.environ['GH_REPO'];rid=os.environ['RELEASE_ID'];assert rid.isdigit()
+          def api(endpoint,method='GET'):
+              raw=subprocess.check_output(['gh','api','--method',method,'repos/'+repo+'/'+endpoint])
+              return json.loads(raw) if raw.strip() else None
+          r=api('releases/'+rid);assert r['draft'] and r['tag_name']=='v2.1.2'
+          aa=[]
+          for page in range(1,5):
+              batch=api('releases/'+rid+'/assets?per_page=100&page='+str(page));aa+=batch
+              if len(batch)<100:break
+          parts=[a for a in aa if a['name'].startswith('transfer-212-')];assert len(parts)==134
+          pathlib.Path('parts').mkdir()
+          subprocess.check_call(['gh','release','download','v2.1.2','--pattern','transfer-212-*.part','--dir','parts'])
+          expected=[('windows','Court-Clash-Windows-x86_64.exe',84614536,'acf4eb73969e1af9e27064e8bff7083984e8a3daf2b46cee8dae2e0a4c986182'),('macos','Court-Clash-macOS-Universal.zip',55101657,'c0de969511fc8c8a4c683297cbde95cb6b39ea60420135faccb2389a0dcaa93c')]
+          for platform,name,size,digest in expected:
+              selected=sorted((a for a in parts if a['name'].startswith('transfer-212-'+platform+'-')),key=lambda a:a['name'])
+              assert [a['name'] for a in selected]==[f'transfer-212-{platform}-{i:03}.part' for i in range((size+1048575)//1048576)]
+              with open(name,'wb') as output:
+                  for a in selected:
+                      chunk=(pathlib.Path('parts')/a['name']).read_bytes()
+                      assert len(chunk)==a['size'] and 'sha256:'+hashlib.sha256(chunk).hexdigest()==a['digest']
+                      output.write(chunk)
+              data=pathlib.Path(name).read_bytes();assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
+              subprocess.check_call(['gh','release','upload','v2.1.2',name,'--clobber'])
+          final=api('releases/'+rid)['assets']
+          for platform,name,size,digest in expected:
+              a=next(a for a in final if a['name']==name);assert a['state']=='uploaded' and a['size']==size and a['digest']=='sha256:'+digest
+          for a in parts:api('releases/assets/'+str(a['id']),'DELETE')
+          print('Both encrypted packages assembled and verified; temporary parts removed.')
