@@ -13,14 +13,14 @@
 
 ## 下载游戏
 
-当前版本：**Demo 2.1.2**。本次调整终结与封盖，一段式 III 的本次防守响应限 1 张牌。
+当前版本为 **Demo 2.1.3**。新版全明星 AI 会比较立即出手和保球再打一轮，思考等待更短。开局换牌、新手教程和对战内设置也已更新。
 
 [打开最新版下载页面](https://github.com/reticent-coder/Court-Clash-Download/releases/latest)
 
 - [Windows x86_64](https://github.com/reticent-coder/Court-Clash-Download/releases/latest/download/Court-Clash-Windows-x86_64.exe)：下载后直接运行，无需单独的 PCK 文件。
 - [macOS（Intel / Apple Silicon）](https://github.com/reticent-coder/Court-Clash-Download/releases/latest/download/Court-Clash-macOS-Universal.zip)：解压后运行应用。
 
-Demo 2.1.1 玩家可点击主菜单左下角的版本按钮更新；Demo 2.0.0 / 2.1.0 如下载失败，请手动下载新版覆盖。更新会保留已有 Demo 2 进度，并在首次保存新版进度前备份旧存档。
+Demo 2.1.1 / 2.1.2 玩家可点击主菜单左下角的版本按钮更新；Demo 2.0.0 / 2.1.0 如下载失败，请手动下载新版覆盖。更新会保留已有 Demo 2 进度，并在首次保存新版进度前备份旧存档。
 
 `SHA256SUMS.txt` 用于核对下载文件的完整性，无需运行。
 
